@@ -1,0 +1,392 @@
+[
+  {
+    "id": "heart_attack",
+    "name": "Heart Attack",
+    "category": "critical",
+    "severity": "critical",
+    "icon": "favorite",
+    "steps": [
+      "Call emergency services (112) immediately.",
+      "Have the person sit or lie down in a comfortable position.",
+      "Loosen any tight clothing around the neck and chest.",
+      "If the person is conscious and not allergic, give one aspirin (325mg) to chew — not swallow whole.",
+      "If the person becomes unconscious and stops breathing, begin CPR.",
+      "Stay with the person and keep them calm until help arrives.",
+      "Do NOT give food or water.",
+      "Note the time symptoms began."
+    ],
+    "warning": "Do not leave the person alone. Heart attack requires immediate professional medical help. Begin CPR if the person becomes unresponsive.",
+    "keywords": ["heart", "chest pain", "myocardial infarction", "cardiac arrest", "heart pain", "left arm pain", "sweating"]
+  },
+  {
+    "id": "stroke",
+    "name": "Stroke",
+    "category": "critical",
+    "severity": "critical",
+    "icon": "psychology",
+    "steps": [
+      "Use the FAST test: Face drooping, Arm weakness, Speech difficulty, Time to call 112.",
+      "Call emergency services (112) immediately.",
+      "Note the exact time symptoms started — critical for treatment.",
+      "Have the person lie down with head and shoulders slightly raised.",
+      "Do NOT give food, water, or any medicine.",
+      "Loosen any tight clothing.",
+      "If unconscious but breathing, place in recovery position (on their side).",
+      "Stay with the person and monitor breathing until help arrives."
+    ],
+    "warning": "Time is critical. Every minute counts during a stroke. Call 112 immediately and note the time symptoms began.",
+    "keywords": ["stroke", "brain attack", "face drooping", "speech slurred", "arm weakness", "dizziness", "sudden headache", "FAST"]
+  },
+  {
+    "id": "choking",
+    "name": "Choking",
+    "category": "common",
+    "severity": "high",
+    "icon": "airline_seat_flat",
+    "steps": [
+      "Ask 'Are you choking?' — if they can cough or speak, encourage them to keep coughing.",
+      "If they cannot cough, speak, or breathe, call 112 immediately.",
+      "Stand behind the person and lean them slightly forward.",
+      "Give 5 firm back blows between the shoulder blades with the heel of your hand.",
+      "If back blows don't work, perform 5 abdominal thrusts (Heimlich maneuver): place one fist above the navel, cover with other hand, pull sharply inward and upward.",
+      "Alternate 5 back blows and 5 abdominal thrusts until the object is cleared or help arrives.",
+      "If the person becomes unconscious, begin CPR.",
+      "After any abdominal thrusts, seek medical attention even if object was cleared."
+    ],
+    "warning": "If the person loses consciousness, immediately begin CPR and call 112. Never perform blind finger sweeps in the mouth.",
+    "keywords": ["choking", "airway blocked", "cannot breathe", "heimlich", "food stuck", "throat blocked"]
+  },
+  {
+    "id": "drowning",
+    "name": "Drowning",
+    "category": "outdoor",
+    "severity": "critical",
+    "icon": "pool",
+    "steps": [
+      "Call 112 immediately.",
+      "Do not enter the water unless trained — throw a rope, life ring, or extend a pole.",
+      "Once the person is out of water, check for responsiveness.",
+      "If not breathing, begin CPR immediately.",
+      "Tilt the head back, lift the chin, and give 2 rescue breaths followed by 30 chest compressions.",
+      "Continue CPR until the person breathes or emergency services arrive.",
+      "Even if the person seems okay, insist on medical evaluation — secondary drowning can occur hours later.",
+      "Keep the person warm and on their side if breathing."
+    ],
+    "warning": "Secondary drowning can occur hours later. Always seek medical evaluation even if the person appears recovered.",
+    "keywords": ["drowning", "water accident", "submerged", "near drowning", "water rescue", "swimming accident"]
+  },
+  {
+    "id": "burns",
+    "name": "Burns",
+    "category": "common",
+    "severity": "high",
+    "icon": "local_fire_department",
+    "steps": [
+      "Remove the person from the source of burn safely.",
+      "Cool the burn immediately with cool (not cold/ice) running water for at least 10–20 minutes.",
+      "Do NOT use ice, butter, toothpaste, or any home remedy on the burn.",
+      "Remove jewelry or clothing near the burn area — unless stuck to skin.",
+      "Cover loosely with a clean, non-fluffy cloth or cling film.",
+      "For 1st degree (red, no blisters): keep cool and covered, use OTC pain relief.",
+      "For 2nd degree (blisters): do NOT burst blisters; seek medical attention.",
+      "For 3rd degree (white/charred/deep): call 112 immediately, do not remove clothing stuck to skin.",
+      "Do not attempt to treat large burns at home — call for emergency help."
+    ],
+    "warning": "Third-degree burns require emergency medical care. Never use ice or home remedies. Do not burst blisters.",
+    "keywords": ["burn", "fire", "scald", "hot water", "chemical burn", "blister", "skin burn"]
+  },
+  {
+    "id": "bleeding",
+    "name": "Cuts & Wounds / Bleeding",
+    "category": "common",
+    "severity": "high",
+    "icon": "healing",
+    "steps": [
+      "Apply firm, direct pressure on the wound using a clean cloth or bandage.",
+      "Keep continuous pressure — do NOT lift to check; add more cloth on top if it soaks through.",
+      "Elevate the injured area above the level of the heart if possible.",
+      "For minor cuts: clean with clean water, apply antiseptic, cover with bandage.",
+      "For deep or large wounds: do NOT remove embedded objects; call 112.",
+      "If bleeding does not stop after 10–15 minutes of pressure, seek emergency help.",
+      "Watch for signs of shock: pale skin, rapid breathing, weakness — lay the person down.",
+      "Do NOT apply a tourniquet unless trained and bleeding is life-threatening."
+    ],
+    "warning": "Seek emergency help if bleeding is severe, spurting, or does not stop within 15 minutes. Signs of shock require immediate 112 call.",
+    "keywords": ["cut", "wound", "bleeding", "laceration", "blood", "gash", "puncture"]
+  },
+  {
+    "id": "fainting",
+    "name": "Fainting / Loss of Consciousness",
+    "category": "common",
+    "severity": "medium",
+    "icon": "personal_injury",
+    "steps": [
+      "If you see someone about to faint: help them sit or lie down to avoid injury from falling.",
+      "Lay the person flat on their back and elevate their legs about 30cm if possible.",
+      "Loosen any tight clothing around the neck and waist.",
+      "Make sure they have fresh air — move to open space or open windows.",
+      "If they do not regain consciousness within 1 minute, call 112.",
+      "Check for breathing — if not breathing, begin CPR.",
+      "Do NOT give food or water until fully recovered.",
+      "When they regain consciousness, keep them lying down for a few minutes."
+    ],
+    "warning": "If the person does not regain consciousness within 1 minute or regains consciousness but is confused, call 112 immediately.",
+    "keywords": ["fainting", "fainted", "passed out", "unconscious", "blackout", "dizzy", "collapse"]
+  },
+  {
+    "id": "fracture",
+    "name": "Fractures & Broken Bones",
+    "category": "common",
+    "severity": "medium",
+    "icon": "accessibility_new",
+    "steps": [
+      "Do not try to straighten or move the broken bone.",
+      "Immobilize the injured area: use a splint (rigid material) or sling to support it.",
+      "For a leg fracture: do not allow the person to walk.",
+      "Apply ice wrapped in cloth to reduce swelling — not directly on skin.",
+      "Elevate the injured limb if possible.",
+      "If there is an open wound (compound fracture), cover loosely with clean cloth — do not push bone back.",
+      "Call 112 for severe fractures, spinal injuries, or compound fractures.",
+      "Keep the person still and calm until help arrives."
+    ],
+    "warning": "Do not attempt to realign a fracture. For suspected spinal fractures, do not move the person — call 112 immediately.",
+    "keywords": ["fracture", "broken bone", "break", "crack", "bone", "sprain", "compound fracture"]
+  },
+  {
+    "id": "seizure",
+    "name": "Seizures / Epilepsy",
+    "category": "common",
+    "severity": "high",
+    "icon": "bolt",
+    "steps": [
+      "Stay calm. Time the seizure.",
+      "Protect the person from injury: clear away sharp/hard objects around them.",
+      "Gently guide them to the floor if not already there.",
+      "Place something soft under their head.",
+      "Turn them onto their side to prevent choking (recovery position).",
+      "Do NOT restrain the person or hold them down.",
+      "Do NOT put anything in their mouth — they cannot swallow their tongue.",
+      "Call 112 if: seizure lasts more than 5 minutes, person doesn't regain consciousness, person is injured, or it's their first seizure.",
+      "Stay with them until fully conscious and alert."
+    ],
+    "warning": "Call 112 if the seizure lasts more than 5 minutes or the person does not regain consciousness. Never restrain a person during a seizure.",
+    "keywords": ["seizure", "epilepsy", "convulsion", "fit", "shaking", "tremor"]
+  },
+  {
+    "id": "anaphylaxis",
+    "name": "Allergic Reaction / Anaphylaxis",
+    "category": "critical",
+    "severity": "critical",
+    "icon": "warning_amber",
+    "steps": [
+      "Call 112 immediately — anaphylaxis is life-threatening.",
+      "If the person has an epinephrine auto-injector (EpiPen), help them use it on the outer thigh.",
+      "Have the person lie down with legs elevated — unless they have breathing difficulty, then sit them up slightly.",
+      "If the person stops breathing, begin CPR.",
+      "Do NOT give antihistamines alone — they are not effective for anaphylaxis.",
+      "Keep the person warm with a blanket.",
+      "Note what triggered the reaction (food, insect sting, medication).",
+      "A second wave of reaction can occur — monitor for 4–8 hours."
+    ],
+    "warning": "Anaphylaxis is life-threatening. Use EpiPen immediately if available and call 112. Do not wait to see if symptoms improve.",
+    "keywords": ["allergy", "anaphylaxis", "anaphylactic shock", "hives", "swelling", "bee sting allergy", "food allergy", "throat swelling"]
+  },
+  {
+    "id": "snake_bite",
+    "name": "Snake / Insect Bite",
+    "category": "outdoor",
+    "severity": "high",
+    "icon": "pest_control",
+    "steps": [
+      "Move the person away from the snake/insect.",
+      "Keep the person calm and still — movement spreads venom faster.",
+      "Call 112 or transport to nearest hospital immediately.",
+      "Remove any tight clothing or jewelry near the bite — limbs may swell.",
+      "Keep the bitten limb below heart level.",
+      "Do NOT cut the bite, suck out venom, or apply tourniquet — these are harmful myths.",
+      "Do NOT apply ice.",
+      "Note the snake's appearance (color, pattern) or insect for identification — do not try to catch it.",
+      "Mark the edge of swelling with a pen every 15 minutes to track venom spread."
+    ],
+    "warning": "Never attempt to suck out venom or cut the wound. Get to a hospital immediately — antivenom is the only effective treatment.",
+    "keywords": ["snake bite", "snakebite", "venom", "cobra", "insect bite", "scorpion sting", "poisonous bite", "viper"]
+  },
+  {
+    "id": "heat_stroke",
+    "name": "Heat Stroke / Sunstroke",
+    "category": "outdoor",
+    "severity": "high",
+    "icon": "wb_sunny",
+    "steps": [
+      "Move the person to a cool, shaded area immediately.",
+      "Call 112 — heatstroke is a medical emergency.",
+      "Remove excess clothing.",
+      "Cool the person rapidly: apply cold, wet cloths to neck, armpits, and groin. Fan them.",
+      "If available, immerse in cool water (not ice cold).",
+      "Give cool water to drink if the person is conscious and can swallow.",
+      "Do NOT give aspirin or paracetamol — they do not help in heatstroke.",
+      "Place in recovery position if unconscious.",
+      "Monitor temperature and continue cooling until help arrives."
+    ],
+    "warning": "Heat stroke can cause organ failure. Call 112 immediately. Do not give fever-reducing medicines.",
+    "keywords": ["heat stroke", "sun stroke", "overheating", "hot", "summer", "dehydration", "heat exhaustion", "loo"]
+  },
+  {
+    "id": "poisoning",
+    "name": "Poisoning / Ingestion",
+    "category": "common",
+    "severity": "high",
+    "icon": "dangerous",
+    "steps": [
+      "Call 112 or Poison Control immediately.",
+      "Identify what was ingested and how much — keep the container if possible.",
+      "Do NOT induce vomiting unless specifically told to by poison control.",
+      "If the person is unconscious, place in recovery position and call 112.",
+      "For chemicals on skin: rinse with large amounts of water for 15–20 minutes.",
+      "For chemicals in eyes: flush with clean water continuously for 15 minutes.",
+      "If the person swallowed something corrosive (acid, bleach): do NOT induce vomiting.",
+      "Keep the person calm and still.",
+      "Bring the substance container or list what was taken to the hospital."
+    ],
+    "warning": "Never induce vomiting without medical advice — it can cause more damage. Call 112 immediately.",
+    "keywords": ["poison", "ingestion", "swallowed", "overdose", "toxic", "chemical", "pesticide", "insecticide", "medicine overdose"]
+  },
+  {
+    "id": "eye_injury",
+    "name": "Eye Injury",
+    "category": "common",
+    "severity": "medium",
+    "icon": "visibility",
+    "steps": [
+      "For chemical splashes: immediately flush the eye with clean water for 15–20 minutes.",
+      "For foreign objects (dust, sand): do NOT rub the eye.",
+      "Blink rapidly or rinse with clean water to try to flush out small particles.",
+      "For a cut or puncture to the eye: cover gently with clean cloth — do NOT apply pressure.",
+      "Do NOT try to remove an embedded object.",
+      "Seek medical attention for any serious eye injury.",
+      "Keep the person from rubbing the eye.",
+      "If wearing contact lenses, remove them after flushing (unless they are stuck)."
+    ],
+    "warning": "Never rub a damaged eye or try to remove an embedded object. Seek immediate medical care for cuts, punctures, or chemical exposures.",
+    "keywords": ["eye injury", "eye pain", "chemical in eye", "foreign body eye", "eye splash", "eye swelling"]
+  },
+  {
+    "id": "nosebleed",
+    "name": "Nosebleed",
+    "category": "common",
+    "severity": "low",
+    "icon": "face",
+    "steps": [
+      "Have the person sit upright and lean slightly forward (not backward).",
+      "Pinch the soft part of the nose firmly just below the bony bridge.",
+      "Hold for 10–15 minutes continuously without releasing to check.",
+      "Breathe through the mouth.",
+      "Apply a cold compress to the bridge of the nose.",
+      "Do NOT tilt the head back — this can cause blood to flow to the throat.",
+      "After bleeding stops, avoid blowing nose for several hours.",
+      "Seek medical help if: bleeding doesn't stop after 20 minutes, very heavy bleeding, after a head injury, or if the person is on blood thinners."
+    ],
+    "warning": "Seek medical help if bleeding does not stop after 20 minutes of continuous pressure or if it follows a head injury.",
+    "keywords": ["nosebleed", "nose bleeding", "epistaxis", "bleeding nose", "nose blood"]
+  },
+  {
+    "id": "electric_shock",
+    "name": "Electric Shock",
+    "category": "common",
+    "severity": "critical",
+    "icon": "electric_bolt",
+    "steps": [
+      "Do NOT touch the person if they are still in contact with electricity.",
+      "Turn off the power source immediately if safe to do so — switch off main power.",
+      "If you cannot turn off power, use a dry non-conductive object (wooden broom, plastic chair) to push the person away from the source.",
+      "Call 112 immediately.",
+      "Check for breathing — if not breathing, begin CPR.",
+      "Do NOT move the person unless they are in immediate danger.",
+      "Treat burns caused by electric shock with cool running water.",
+      "Keep the person warm and still.",
+      "Even if the person seems fine, they must be evaluated medically — internal injuries may not be visible."
+    ],
+    "warning": "Never touch a person still in contact with electricity. All electric shock victims must receive medical evaluation even if they appear unharmed.",
+    "keywords": ["electric shock", "electrocution", "electricity", "shock", "current", "power line", "lightning"]
+  },
+  {
+    "id": "sprain",
+    "name": "Sprain / Muscle Strain",
+    "category": "common",
+    "severity": "low",
+    "icon": "sports_handball",
+    "steps": [
+      "Follow RICE method: Rest, Ice, Compression, Elevation.",
+      "Rest: Stop the activity. Do not put weight on the injured area.",
+      "Ice: Apply ice wrapped in cloth to the area for 20 minutes every 2 hours for the first 48 hours.",
+      "Compression: Wrap the area with an elastic bandage — firm but not too tight.",
+      "Elevation: Keep the injured limb raised above heart level to reduce swelling.",
+      "Take OTC pain relief like paracetamol or ibuprofen for pain.",
+      "Seek medical attention if: severe pain, significant swelling, cannot move the joint, or no improvement after 2–3 days.",
+      "Do NOT massage the area immediately after injury."
+    ],
+    "warning": "Seek medical attention if you cannot move the joint, there is significant deformity, or pain is severe — it may be a fracture.",
+    "keywords": ["sprain", "strain", "twisted ankle", "pulled muscle", "sports injury", "ankle", "wrist pain", "RICE"]
+  },
+  {
+    "id": "chest_pain",
+    "name": "Chest Pain",
+    "category": "critical",
+    "severity": "critical",
+    "icon": "monitor_heart",
+    "steps": [
+      "Call 112 immediately — chest pain can indicate a heart attack or other serious condition.",
+      "Have the person sit or lie in a comfortable position — usually half-sitting.",
+      "Loosen tight clothing.",
+      "If the person has prescribed angina medication (nitroglycerine), help them take it.",
+      "If not allergic, give one aspirin (325mg) to chew.",
+      "Do NOT leave the person alone.",
+      "Do NOT give food or water.",
+      "Monitor breathing and consciousness.",
+      "If the person loses consciousness and stops breathing, begin CPR."
+    ],
+    "warning": "Chest pain must be treated as a medical emergency until proven otherwise. Call 112 immediately and do not delay.",
+    "keywords": ["chest pain", "heart", "angina", "chest tightness", "chest pressure", "heart attack", "cardiac"]
+  },
+  {
+    "id": "cpr",
+    "name": "CPR (Adult)",
+    "category": "critical",
+    "severity": "critical",
+    "icon": "favorite_border",
+    "steps": [
+      "Check for danger — make sure the scene is safe.",
+      "Check for responsiveness: tap the shoulders and shout 'Are you okay?'",
+      "Call 112 immediately or ask someone to call while you begin CPR.",
+      "Place the person on their back on a firm, flat surface.",
+      "Kneel beside the person's chest.",
+      "Chest compressions: Place heel of hand on center of chest (lower half of sternum). Place other hand on top, interlace fingers.",
+      "Push hard and fast: at least 5–6 cm deep, 100–120 compressions per minute.",
+      "After 30 compressions, give 2 rescue breaths: tilt head, lift chin, pinch nose, give breath over 1 second.",
+      "Continue 30:2 ratio until person regains breathing, AED is available, or emergency services arrive.",
+      "Do NOT stop unless you are physically unable to continue."
+    ],
+    "warning": "CPR can save a life. Even imperfect CPR is better than none. Push hard, push fast on the center of the chest.",
+    "keywords": ["CPR", "cardiopulmonary resuscitation", "not breathing", "cardiac arrest", "no pulse", "resuscitation"]
+  },
+  {
+    "id": "diabetic_emergency",
+    "name": "Diabetic Emergency",
+    "category": "common",
+    "severity": "high",
+    "icon": "bloodtype",
+    "steps": [
+      "Identify if the person is hypoglycemic (low blood sugar) or hyperglycemic (high blood sugar).",
+      "Hypoglycemia symptoms: shaking, sweating, confusion, pale, rapid heartbeat.",
+      "If conscious and able to swallow: give sugar immediately — fruit juice, glucose tablets, sugar water, candy.",
+      "Wait 15 minutes after giving sugar and reassess.",
+      "If unconscious or unable to swallow: do NOT give food/drink. Call 112 immediately.",
+      "Hyperglycemia symptoms: extreme thirst, frequent urination, fruity breath, gradual drowsiness.",
+      "For hyperglycemia: encourage water intake and urge medical consultation.",
+      "Keep the person calm and monitor until help arrives.",
+      "If the person has their own insulin and glucose meter, help them manage according to their plan."
+    ],
+    "warning": "If the person is unconscious, do not give anything by mouth. Call 112 immediately for any unconscious diabetic person.",
+    "keywords": ["diabetes", "diabetic", "low blood sugar", "hypoglycemia", "hyperglycemia", "insulin", "blood sugar", "glucose"]
+  }
+]
