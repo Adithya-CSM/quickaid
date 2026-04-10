@@ -21,20 +21,30 @@ class StepDetailScreen extends ConsumerWidget {
         if (condition == null) {
           return Scaffold(
             backgroundColor: AppColors.background,
-            appBar: AppBar(title: const Text('Not Found')),
-            body: const Center(child: Text('Condition not found', style: TextStyle(color: AppColors.textSecondary))),
+            appBar: AppBar(
+              title: const Text('Not Found'),
+              backgroundColor: AppColors.surface,
+            ),
+            body: const Center(
+              child: Text('Condition not found',
+                  style: TextStyle(color: AppColors.textSecondary)),
+            ),
           );
         }
         return _buildScreen(context, condition);
       },
       loading: () => const Scaffold(
         backgroundColor: AppColors.background,
-        body: Center(child: CircularProgressIndicator(color: AppColors.teal)),
+        body: Center(
+            child: CircularProgressIndicator(color: AppColors.primary)),
       ),
       error: (err, _) => Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(title: const Text('Error')),
-        body: Center(child: Text('$err', style: const TextStyle(color: AppColors.textSecondary))),
+        body: Center(
+            child: Text('$err',
+                style:
+                    const TextStyle(color: AppColors.textSecondary))),
       ),
     );
   }
@@ -71,7 +81,8 @@ class StepDetailScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
-                  (context, index) => _buildStepCard(index, condition.steps[index]),
+                  (context, index) =>
+                      _buildStepCard(index, condition.steps[index], severityColor),
                   childCount: condition.steps.length,
                 ),
               ),
@@ -84,40 +95,82 @@ class StepDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildAppBar(BuildContext context, EmergencyCondition condition, Color severityColor) {
+  Widget _buildAppBar(BuildContext context, EmergencyCondition condition,
+      Color severityColor) {
     return SliverAppBar(
       backgroundColor: AppColors.surface,
       expandedHeight: 160,
       pinned: true,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
-        onPressed: () => Navigator.of(context).pop(),
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.black.withValues(alpha: 0.08),
+      // Title shown only when collapsed/pinned
+      title: Text(
+        condition.name,
+        style: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 17,
+            fontWeight: FontWeight.w700),
+      ),
+      leading: Container(
+        margin: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceVariant,
+          shape: BoxShape.circle,
+        ),
+        child: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded,
+              color: AppColors.textPrimary),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
       ),
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.fromLTRB(56, 0, 16, 16),
-        title: Text(
-          condition.name,
-          style: const TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.w700),
-        ),
+        // No title here — avoids overlap with badges
         background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [severityColor.withOpacity(0.25), AppColors.surface],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+          decoration: const BoxDecoration(
+            color: AppColors.surface,
           ),
-          padding: const EdgeInsets.fromLTRB(20, 60, 20, 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Stack(
             children: [
-              Row(
-                children: [
-                  _severityBadge(condition.severity, severityColor),
-                  const SizedBox(width: 8),
-                  _categoryTag(condition.category),
-                ],
+              // Subtle severity tint blob
+              Positioned(
+                top: -20,
+                right: -20,
+                child: Container(
+                  width: 160,
+                  height: 160,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: severityColor.withValues(alpha: 0.08),
+                  ),
+                ),
+              ),
+              // Condition name + badges in expanded state
+              Positioned(
+                left: 20,
+                right: 20,
+                bottom: 16,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      condition.name,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        _severityBadge(condition.severity, severityColor),
+                        const SizedBox(width: 8),
+                        _categoryTag(condition.category),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -130,13 +183,17 @@ class StepDetailScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: Text(
         severity.toUpperCase(),
-        style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8),
+        style: TextStyle(
+            color: color,
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.8),
       ),
     );
   }
@@ -147,10 +204,14 @@ class StepDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceVariant,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
       ),
       child: Text(
         category.toUpperCase(),
-        style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w600),
+        style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 11,
+            fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -160,19 +221,21 @@ class StepDetailScreen extends ConsumerWidget {
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.critical.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.critical.withOpacity(0.4)),
+        color: AppColors.critical.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.critical.withValues(alpha: 0.3)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.warning_amber_rounded, color: AppColors.critical, size: 22),
+          const Icon(Icons.warning_amber_rounded,
+              color: AppColors.critical, size: 22),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               warning,
-              style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.5),
+              style: const TextStyle(
+                  color: AppColors.textPrimary, fontSize: 13, height: 1.5),
             ),
           ),
         ],
@@ -180,38 +243,48 @@ class StepDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStepCard(int index, String step) {
+  Widget _buildStepCard(int index, String step, Color severityColor) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Step number circle — now light themed, consistent
           Container(
             width: 36,
             height: 36,
-            decoration: const BoxDecoration(
-              color: AppColors.teal,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
+              border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.4), width: 1.5),
             ),
             child: Center(
               child: Text(
                 '${index + 1}',
                 style: const TextStyle(
-                  color: Colors.black,
+                  color: AppColors.primary,
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.surfaceVariant),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.border),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               child: Text(
                 step,
@@ -233,15 +306,19 @@ class StepDetailScreen extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: SizedBox(
         width: double.infinity,
-        height: 56,
+        height: 54,
         child: ElevatedButton.icon(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.sos,
             foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            elevation: 0,
           ),
-          icon: const Icon(Icons.call, size: 22),
-          label: const Text('Call Emergency (112)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          icon: const Icon(Icons.call_rounded, size: 22),
+          label: const Text('Call Emergency (112)',
+              style:
+                  TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           onPressed: () => _callEmergency(context),
         ),
       ),
@@ -253,16 +330,22 @@ class StepDetailScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
-        title: const Text('Call Emergency?', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
-        content: const Text('This will dial 112 (Indian Emergency Services). Proceed?',
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text('Call Emergency?',
+            style: TextStyle(
+                color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
+        content: const Text(
+            'This will dial 112 (Indian Emergency Services). Proceed?',
             style: TextStyle(color: AppColors.textSecondary)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.sos),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.sos, elevation: 0),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: const Text('Call 112'),
           ),

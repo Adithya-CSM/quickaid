@@ -23,13 +23,15 @@ class UserProfileAdapter extends TypeAdapter<UserProfile> {
       knownAllergies: fields[3] as String,
       medicalConditions: fields[4] as String,
       emergencyContact: fields[5] as String,
+      email: fields[6] == null ? '' : fields[6] as String,
+      passwordHash: fields[7] == null ? '' : fields[7] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserProfile obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(8)
       ..writeByte(0)
       ..write(obj.fullName)
       ..writeByte(1)
@@ -41,7 +43,11 @@ class UserProfileAdapter extends TypeAdapter<UserProfile> {
       ..writeByte(4)
       ..write(obj.medicalConditions)
       ..writeByte(5)
-      ..write(obj.emergencyContact);
+      ..write(obj.emergencyContact)
+      ..writeByte(6)
+      ..write(obj.email)
+      ..writeByte(7)
+      ..write(obj.passwordHash);
   }
 
   @override

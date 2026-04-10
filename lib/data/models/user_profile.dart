@@ -22,6 +22,12 @@ class UserProfile extends HiveObject {
   @HiveField(5)
   String emergencyContact;
 
+  @HiveField(6)
+  String email;
+
+  @HiveField(7)
+  String passwordHash;
+
   UserProfile({
     this.fullName = '',
     this.age = 0,
@@ -29,6 +35,8 @@ class UserProfile extends HiveObject {
     this.knownAllergies = 'None specified',
     this.medicalConditions = 'None specified',
     this.emergencyContact = '112',
+    this.email = '',
+    this.passwordHash = '',
   });
 
   UserProfile copyWith({
@@ -38,6 +46,8 @@ class UserProfile extends HiveObject {
     String? knownAllergies,
     String? medicalConditions,
     String? emergencyContact,
+    String? email,
+    String? passwordHash,
   }) {
     return UserProfile(
       fullName: fullName ?? this.fullName,
@@ -46,6 +56,8 @@ class UserProfile extends HiveObject {
       knownAllergies: knownAllergies ?? this.knownAllergies,
       medicalConditions: medicalConditions ?? this.medicalConditions,
       emergencyContact: emergencyContact ?? this.emergencyContact,
+      email: email ?? this.email,
+      passwordHash: passwordHash ?? this.passwordHash,
     );
   }
 }

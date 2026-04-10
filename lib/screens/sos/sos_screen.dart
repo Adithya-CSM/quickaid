@@ -65,8 +65,9 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
                 _buildSOSButton(),
                 const SizedBox(height: 16),
                 const Text(
-                  'Hold to hold emergency call',
-                  style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                  'Tap to call emergency services',
+                  style: TextStyle(
+                      color: AppColors.textSecondary, fontSize: 13),
                 ),
                 const SizedBox(height: 48),
                 _buildEmergencyContacts(emergencyContact),
@@ -89,7 +90,7 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 26,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w800,
           ),
         ),
         SizedBox(height: 6),
@@ -121,25 +122,22 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Outer glow ring
             Container(
               width: 200,
               height: 200,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.sos.withOpacity(0.08),
+                color: AppColors.sos.withValues(alpha: 0.06),
               ),
             ),
-            // Middle ring
             Container(
               width: 170,
               height: 170,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.sos.withOpacity(0.15),
+                color: AppColors.sos.withValues(alpha: 0.12),
               ),
             ),
-            // SOS Button core
             Container(
               width: 140,
               height: 140,
@@ -157,7 +155,7 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
               child: const Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.sos, color: Colors.white, size: 48),
+                  Icon(Icons.sos_rounded, color: Colors.white, size: 48),
                   Text(
                     'SOS',
                     style: TextStyle(
@@ -181,20 +179,20 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
       _ContactItem(
         label: 'National Emergency',
         number: '112',
-        icon: Icons.emergency,
+        icon: Icons.emergency_rounded,
         color: AppColors.sos,
       ),
       _ContactItem(
         label: 'Your Emergency Contact',
         number: emergencyContact,
-        icon: Icons.person,
-        color: AppColors.teal,
+        icon: Icons.person_rounded,
+        color: AppColors.primary,
       ),
       _ContactItem(
         label: 'Ambulance',
         number: '108',
-        icon: Icons.local_hospital,
-        color: AppColors.primary,
+        icon: Icons.local_hospital_rounded,
+        color: AppColors.teal,
       ),
     ];
 
@@ -202,7 +200,7 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Emergency Contacts',
+          'EMERGENCY CONTACTS',
           style: TextStyle(
             color: AppColors.textSecondary,
             fontSize: 12,
@@ -225,8 +223,15 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: contact.color.withOpacity(0.25)),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
           child: Row(
             children: [
@@ -234,10 +239,11 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: contact.color.withOpacity(0.15),
+                  color: contact.color.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(contact.icon, color: contact.color, size: 22),
+                child:
+                    Icon(contact.icon, color: contact.color, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -268,10 +274,11 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.low.withOpacity(0.15),
+                  color: AppColors.low.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.call, color: AppColors.low, size: 20),
+                child: const Icon(Icons.call_rounded,
+                    color: AppColors.low, size: 20),
               ),
             ],
           ),
@@ -287,8 +294,17 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: _beaconOn ? AppColors.medium.withOpacity(0.4) : AppColors.surfaceVariant,
+          color: _beaconOn
+              ? AppColors.medium.withValues(alpha: 0.4)
+              : AppColors.border,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -296,7 +312,8 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: (_beaconOn ? AppColors.medium : AppColors.textSecondary).withOpacity(0.15),
+              color: (_beaconOn ? AppColors.medium : AppColors.textHint)
+                  .withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -312,11 +329,17 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
               children: [
                 const Text(
                   'Beacon / Flashlight',
-                  style: TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600),
                 ),
                 Text(
-                  _beaconOn ? 'Active — Distress signal on' : 'Use as a distress signal',
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  _beaconOn
+                      ? 'Active — Distress signal on'
+                      : 'Use as a distress signal',
+                  style: const TextStyle(
+                      color: AppColors.textSecondary, fontSize: 12),
                 ),
               ],
             ),
@@ -324,7 +347,6 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
           Switch(
             value: _beaconOn,
             onChanged: _toggleBeacon,
-            activeThumbColor: AppColors.medium,
           ),
         ],
       ),
@@ -338,30 +360,40 @@ class _SOSScreenState extends ConsumerState<SOSScreen>
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: const [
-            Icon(Icons.warning_amber_rounded, color: AppColors.sos, size: 28),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16)),
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded,
+                color: AppColors.sos, size: 28),
             SizedBox(width: 10),
-            Text('Call Emergency?', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 18)),
+            Text('Call Emergency?',
+                style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18)),
           ],
         ),
         content: const Text(
           'This will dial 112 (Indian Emergency Services). This action should only be used in a real emergency.',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 14, height: 1.5),
+          style: TextStyle(
+              color: AppColors.textSecondary, fontSize: 14, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary, fontSize: 15)),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.sos,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 20, vertical: 12),
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Call 112 Now', style: TextStyle(fontWeight: FontWeight.w700)),
+            child: const Text('Call 112 Now',
+                style: TextStyle(fontWeight: FontWeight.w700)),
           ),
         ],
       ),

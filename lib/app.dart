@@ -8,11 +8,12 @@ class QuickAidApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final router = AppRouter.createRouter(ref);
     return MaterialApp.router(
       title: 'QuickAid',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      routerConfig: AppRouter.router,
+      theme: AppTheme.lightTheme,
+      routerConfig: router,
     );
   }
 }

@@ -44,7 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       vsync: this,
       duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
-    _pulseAnimation = Tween<double>(begin: 0.7, end: 1.0).animate(
+    _pulseAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
   }
@@ -59,7 +59,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(profileProvider);
-    final name = profile.fullName.isNotEmpty ? profile.fullName.split(' ').first : 'there';
+    final name = profile.fullName.isNotEmpty
+        ? profile.fullName.split(' ').first
+        : 'there';
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -70,11 +72,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             SliverToBoxAdapter(child: _buildHeader(name)),
             SliverToBoxAdapter(child: _buildStatusChip()),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
               sliver: SliverToBoxAdapter(
                 child: Text(
                   'Quick Access',
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ),
@@ -84,7 +89,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              sliver: SliverToBoxAdapter(child: _buildDailyTip(context)),
+              sliver: SliverToBoxAdapter(child: _buildDailyTip()),
             ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -110,7 +115,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 26,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -128,11 +133,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.2),
+              color: AppColors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.primary.withOpacity(0.4)),
+              border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.25)),
             ),
-            child: const Icon(Icons.local_hospital, color: AppColors.teal, size: 24),
+            child: const Icon(Icons.local_hospital,
+                color: AppColors.primary, size: 24),
           ),
         ],
       ),
@@ -145,9 +152,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: AppColors.low.withOpacity(0.12),
+          color: AppColors.low.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.low.withOpacity(0.3)),
+          border: Border.all(color: AppColors.low.withValues(alpha: 0.3)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -184,27 +191,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   Widget _buildQuickAccessGrid(BuildContext context) {
     final tiles = [
       _QuickTile(
-        icon: Icons.medical_services,
-        label: 'Care Guide',
+        icon: Icons.medical_services_rounded,
+        label: 'First Aid',
         color: AppColors.teal,
         onTap: () => context.go('/care-guide'),
       ),
       _QuickTile(
-        icon: Icons.sos,
+        icon: Icons.emergency_rounded,
         label: 'SOS Alert',
         color: AppColors.sos,
         onTap: () => context.go('/sos'),
       ),
       _QuickTile(
-        icon: Icons.flashlight_on,
-        label: 'Beacon',
-        color: AppColors.medium,
-        onTap: () => context.go('/sos'),
+        icon: Icons.notifications_rounded,
+        label: 'Med Notes',
+        color: AppColors.primary,
+        onTap: () => context.go('/notes'),
       ),
       _QuickTile(
-        icon: Icons.badge,
+        icon: Icons.badge_rounded,
         label: 'Med ID',
-        color: AppColors.primary,
+        color: AppColors.medium,
         onTap: () => context.go('/profile'),
       ),
     ];
@@ -227,7 +234,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: tile.color.withOpacity(0.25)),
+          border: Border.all(color: AppColors.border),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -236,7 +250,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: tile.color.withOpacity(0.15),
+                color: tile.color.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Icon(tile.icon, color: tile.color, size: 26),
@@ -256,21 +270,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  Widget _buildDailyTip(BuildContext context) {
+  Widget _buildDailyTip() {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.primary.withOpacity(0.3),
-            AppColors.teal.withOpacity(0.15),
+            AppColors.primary.withValues(alpha: 0.08),
+            AppColors.teal.withValues(alpha: 0.06),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.primary.withOpacity(0.25)),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -285,7 +299,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     width: 8,
                     height: 8,
                     decoration: const BoxDecoration(
-                      color: AppColors.teal,
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -295,7 +309,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               const Text(
                 'Daily Insight',
                 style: TextStyle(
-                  color: AppColors.teal,
+                  color: AppColors.primary,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.1,
@@ -311,8 +325,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               key: ValueKey(_tipIndex),
               style: const TextStyle(
                 color: AppColors.textPrimary,
-                fontSize: 15,
-                height: 1.5,
+                fontSize: 14,
+                height: 1.55,
               ),
             ),
           ),
@@ -330,23 +344,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.surfaceVariant),
+            border: Border.all(color: AppColors.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
           child: Row(
             children: [
-              const Icon(Icons.badge_outlined, color: AppColors.teal, size: 28),
+              const Icon(Icons.badge_outlined,
+                  color: AppColors.primary, size: 28),
               const SizedBox(width: 12),
-              Expanded(
+              const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text('Set up your Med ID', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 15)),
+                  children: [
+                    Text('Set up your Med ID',
+                        style: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15)),
                     SizedBox(height: 2),
-                    Text('Add your health details for emergencies', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                    Text('Add your health details for emergencies',
+                        style: TextStyle(
+                            color: AppColors.textSecondary, fontSize: 13)),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+              const Icon(Icons.chevron_right,
+                  color: AppColors.textSecondary),
             ],
           ),
         ),
@@ -358,34 +387,56 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.badge, color: AppColors.teal, size: 20),
+              const Icon(Icons.badge_rounded,
+                  color: AppColors.primary, size: 20),
               const SizedBox(width: 8),
-              const Text('Med ID', style: TextStyle(color: AppColors.teal, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
+              const Text('MED ID',
+                  style: TextStyle(
+                      color: AppColors.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1)),
               const Spacer(),
               GestureDetector(
                 onTap: () => context.go('/profile'),
-                child: const Text('Edit', style: TextStyle(color: AppColors.primary, fontSize: 13)),
+                child: const Text('Edit',
+                    style: TextStyle(
+                        color: AppColors.primary, fontSize: 13)),
               ),
             ],
           ),
           const SizedBox(height: 10),
-          Text(profile.fullName, style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 18)),
+          Text(profile.fullName,
+              style: const TextStyle(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              if (profile.bloodGroup.isNotEmpty) _medChip('🩸 ${profile.bloodGroup}', AppColors.critical),
-              if (profile.age > 0) _medChip('Age: ${profile.age}', AppColors.teal),
-              if (profile.knownAllergies != 'None specified' && profile.knownAllergies.isNotEmpty)
-                _medChip('⚠ ${profile.knownAllergies}', AppColors.medium),
+              if (profile.bloodGroup.isNotEmpty)
+                _medChip('🩸 ${profile.bloodGroup}', AppColors.critical),
+              if (profile.age > 0)
+                _medChip('Age: ${profile.age}', AppColors.primary),
+              if (profile.knownAllergies != 'None specified' &&
+                  profile.knownAllergies.isNotEmpty)
+                _medChip('⚠ ${profile.knownAllergies}', AppColors.high),
             ],
           ),
         ],
@@ -397,11 +448,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
-      child: Text(label, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
+      child: Text(label,
+          style: TextStyle(
+              color: color, fontSize: 12, fontWeight: FontWeight.w600)),
     );
   }
 }

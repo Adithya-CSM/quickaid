@@ -39,7 +39,7 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(context),
+            _buildHeader(),
             _buildSearchBar(),
             _buildFilterTabs(selectedCategory),
             const SizedBox(height: 8),
@@ -49,7 +49,8 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
                 loading: () => _buildShimmer(),
                 error: (err, _) => Center(
                   child: Text('Error loading conditions: $err',
-                      style: const TextStyle(color: AppColors.textSecondary)),
+                      style: const TextStyle(
+                          color: AppColors.textSecondary)),
                 ),
               ),
             ),
@@ -59,22 +60,22 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+  Widget _buildHeader() {
+    return const Padding(
+      padding: EdgeInsets.fromLTRB(20, 24, 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Care Guide',
+          Text(
+            'First Aid',
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 26,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w800,
             ),
           ),
-          const SizedBox(height: 4),
-          const Text(
+          SizedBox(height: 4),
+          Text(
             'First-aid instructions for emergencies',
             style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
           ),
@@ -85,7 +86,7 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
 
   Widget _buildSearchBar() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: TextField(
         controller: _searchController,
         onChanged: (value) {
@@ -94,10 +95,12 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
         style: const TextStyle(color: AppColors.textPrimary, fontSize: 15),
         decoration: InputDecoration(
           hintText: 'Search conditions, symptoms...',
-          prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary, size: 22),
+          prefixIcon: const Icon(Icons.search_rounded,
+              color: AppColors.textSecondary, size: 22),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(
-                  icon: const Icon(Icons.close, color: AppColors.textSecondary, size: 18),
+                  icon: const Icon(Icons.close,
+                      color: AppColors.textSecondary, size: 18),
                   onPressed: () {
                     _searchController.clear();
                     ref.read(searchQueryProvider.notifier).state = '';
@@ -126,22 +129,24 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
               ref.read(categoryFilterProvider.notifier).state = cat['key']!;
             },
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
+              duration: const Duration(milliseconds: 180),
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.teal.withOpacity(0.2) : AppColors.surface,
+                color: isSelected ? AppColors.primary : AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isSelected ? AppColors.teal : AppColors.surfaceVariant,
-                  width: 1.5,
+                  color:
+                      isSelected ? AppColors.primary : AppColors.border,
+                  width: 1.2,
                 ),
               ),
               child: Text(
                 cat['label']!,
                 style: TextStyle(
-                  color: isSelected ? AppColors.teal : AppColors.textSecondary,
+                  color: isSelected ? Colors.white : AppColors.textSecondary,
                   fontSize: 13,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight:
+                      isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
             ),
@@ -156,17 +161,22 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.search_off, color: AppColors.textSecondary, size: 56),
-            const SizedBox(height: 16),
-            const Text(
+          children: const [
+            Icon(Icons.search_off_rounded,
+                color: AppColors.textHint, size: 56),
+            SizedBox(height: 16),
+            Text(
               'No conditions found',
-              style: TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
-            const Text(
+            SizedBox(height: 8),
+            Text(
               'Try a different search or filter',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+              style:
+                  TextStyle(color: AppColors.textSecondary, fontSize: 14),
             ),
           ],
         ),
@@ -183,7 +193,8 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
     );
   }
 
-  Widget _buildConditionCard(BuildContext context, EmergencyCondition condition) {
+  Widget _buildConditionCard(
+      BuildContext context, EmergencyCondition condition) {
     final severityColor = AppColors.severityColor(condition.severity);
     return GestureDetector(
       onTap: () => context.push('/care-guide/${condition.id}'),
@@ -191,8 +202,15 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.surfaceVariant),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Row(
           children: [
@@ -200,8 +218,10 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: severityColor.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(12),
+                color: severityColor.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                    color: severityColor.withValues(alpha: 0.2)),
               ),
               child: Icon(
                 _getIconData(condition.icon),
@@ -218,7 +238,7 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
                     condition.name,
                     style: const TextStyle(
                       color: AppColors.textPrimary,
-                      fontSize: 16,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -233,7 +253,8 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.textSecondary, size: 22),
+            const Icon(Icons.chevron_right_rounded,
+                color: AppColors.textHint, size: 22),
           ],
         ),
       ),
@@ -244,8 +265,9 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Text(
         severity.toUpperCase(),
@@ -265,6 +287,7 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
       decoration: BoxDecoration(
         color: AppColors.surfaceVariant,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
       ),
       child: Text(
         category.toUpperCase(),
@@ -287,7 +310,8 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
         height: 84,
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
         ),
         child: Row(
           children: [
@@ -305,8 +329,15 @@ class _CareGuideScreenState extends ConsumerState<CareGuideScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(height: 14, width: 150, color: AppColors.surfaceVariant, margin: const EdgeInsets.only(bottom: 8)),
-                  Container(height: 10, width: 100, color: AppColors.surfaceVariant),
+                  Container(
+                      height: 14,
+                      width: 150,
+                      color: AppColors.surfaceVariant,
+                      margin: const EdgeInsets.only(bottom: 8)),
+                  Container(
+                      height: 10,
+                      width: 100,
+                      color: AppColors.surfaceVariant),
                 ],
               ),
             ),

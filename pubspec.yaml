@@ -32,6 +32,7 @@ dependencies:
   shared_preferences: ^2.2.0
   fuzzy: ^0.5.1
   flutter_svg: ^2.0.7
+  crypto: ^3.0.3
 
 dev_dependencies:
   flutter_test:
@@ -40,9 +41,18 @@ dev_dependencies:
   hive_generator: ^2.0.0
   build_runner: ^2.4.0
   flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
 
 flutter:
   uses-material-design: true
 
   assets:
     - assets/data/conditions.json
+    - assets/logo.png
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/logo.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#ffffff"  # Background color
+  adaptive_icon_foreground: "assets/logo.png"

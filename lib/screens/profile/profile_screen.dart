@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
 import '../../data/models/user_profile.dart';
 import '../../providers/profile_provider.dart';
+import '../../providers/auth_provider.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -28,11 +29,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     super.initState();
     final profile = ref.read(profileProvider);
     _nameController = TextEditingController(text: profile.fullName);
-    _ageController = TextEditingController(text: profile.age > 0 ? '${profile.age}' : '');
-    _bloodGroupController = TextEditingController(text: profile.bloodGroup);
-    _allergiesController = TextEditingController(text: profile.knownAllergies == 'None specified' ? '' : profile.knownAllergies);
-    _conditionsController = TextEditingController(text: profile.medicalConditions == 'None specified' ? '' : profile.medicalConditions);
-    _contactController = TextEditingController(text: profile.emergencyContact == '112' ? '' : profile.emergencyContact);
+    _ageController = TextEditingController(
+        text: profile.age > 0 ? '${profile.age}' : '');
+    _bloodGroupController =
+        TextEditingController(text: profile.bloodGroup);
+    _allergiesController = TextEditingController(
+        text: profile.knownAllergies == 'None specified'
+            ? ''
+            : profile.knownAllergies);
+    _conditionsController = TextEditingController(
+        text: profile.medicalConditions == 'None specified'
+            ? ''
+            : profile.medicalConditions);
+    _contactController = TextEditingController(
+        text: profile.emergencyContact == '112'
+            ? ''
+            : profile.emergencyContact);
   }
 
   @override
@@ -78,20 +90,31 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text(
+                  children: [
+                    const Text(
                       'My Profile',
                       style: TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 26,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Your health information card',
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
-                    ),
+                    const SizedBox(height: 4),
+                    if (profile.email.isNotEmpty)
+                      Text(
+                        profile.email,
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      )
+                    else
+                      const Text(
+                        'Your health information card',
+                        style: TextStyle(
+                            color: AppColors.textSecondary, fontSize: 14),
+                      ),
                   ],
                 ),
               ),
@@ -99,22 +122,61 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               GestureDetector(
                 onTap: () => setState(() => _medIdView = !_medIdView),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: _medIdView ? AppColors.teal.withOpacity(0.2) : AppColors.surface,
+                    color: _medIdView
+                        ? AppColors.primary.withValues(alpha: 0.1)
+                        : AppColors.surfaceVariant,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: _medIdView ? AppColors.teal : AppColors.surfaceVariant,
+                      color: _medIdView ? AppColors.primary : AppColors.border,
                     ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.badge, size: 16),
+                      Icon(Icons.badge_rounded,
+                          size: 16,
+                          color: _medIdView
+                              ? AppColors.primary
+                              : AppColors.textSecondary),
                       const SizedBox(width: 6),
                       Text(
                         _medIdView ? 'Edit' : 'Med ID',
                         style: TextStyle(
-                          color: _medIdView ? AppColors.teal : AppColors.textPrimary,
+                          color: _medIdView
+                              ? AppColors.primary
+                              : AppColors.textPrimary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Logout button
+              GestureDetector(
+                onTap: _confirmLogout,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.sos.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border:
+                        Border.all(color: AppColors.sos.withValues(alpha: 0.3)),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.logout_rounded,
+                          size: 16, color: AppColors.sos),
+                      SizedBox(width: 5),
+                      Text(
+                        'Logout',
+                        style: TextStyle(
+                          color: AppColors.sos,
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                         ),
@@ -131,22 +193,48 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
+  Future<void> _confirmLogout() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text('Logout',
+            style: TextStyle(
+                color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
+        content: const Text('Are you sure you want to logout?',
+            style: TextStyle(color: AppColors.textSecondary)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.sos),
+            child: const Text('Logout'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await ref.read(authProvider.notifier).logout();
+    }
+  }
+
   Widget _buildMedIdCard(UserProfile profile) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppColors.surface, AppColors.surfaceVariant],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.primary.withOpacity(0.4), width: 1.5),
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.15),
+              color: AppColors.primary.withValues(alpha: 0.08),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -156,45 +244,66 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              children: [
-                const Icon(Icons.local_hospital, color: AppColors.teal, size: 20),
-                const SizedBox(width: 8),
-                const Text('MEDICAL ID', style: TextStyle(color: AppColors.teal, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 2)),
-                const Spacer(),
-                const Text('QuickAid', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+              children: const [
+                Icon(Icons.local_hospital_rounded,
+                    color: AppColors.primary, size: 20),
+                SizedBox(width: 8),
+                Text('MEDICAL ID',
+                    style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 2)),
+                Spacer(),
+                Text('QuickAid',
+                    style: TextStyle(
+                        color: AppColors.textSecondary, fontSize: 12)),
               ],
             ),
-            const Divider(color: AppColors.surfaceVariant, height: 24),
+            const Divider(height: 24),
             if (profile.fullName.isNotEmpty) ...[
-              Text(profile.fullName, style: const TextStyle(color: AppColors.textPrimary, fontSize: 22, fontWeight: FontWeight.w700)),
+              Text(profile.fullName,
+                  style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
             ],
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (profile.age > 0) _medTag('Age: ${profile.age}', AppColors.teal),
-                if (profile.bloodGroup.isNotEmpty) _medTag('🩸 ${profile.bloodGroup}', AppColors.critical),
+                if (profile.age > 0)
+                  _medTag('Age: ${profile.age}', AppColors.primary),
+                if (profile.bloodGroup.isNotEmpty)
+                  _medTag('🩸 ${profile.bloodGroup}', AppColors.critical),
               ],
             ),
-            if (profile.knownAllergies.isNotEmpty && profile.knownAllergies != 'None specified') ...[
+            if (profile.knownAllergies.isNotEmpty &&
+                profile.knownAllergies != 'None specified') ...[
               const SizedBox(height: 16),
               _medSection('⚠ Allergies', profile.knownAllergies, AppColors.high),
             ],
-            if (profile.medicalConditions.isNotEmpty && profile.medicalConditions != 'None specified') ...[
+            if (profile.medicalConditions.isNotEmpty &&
+                profile.medicalConditions != 'None specified') ...[
               const SizedBox(height: 12),
-              _medSection('Medical Conditions', profile.medicalConditions, AppColors.textSecondary),
+              _medSection('Medical Conditions', profile.medicalConditions,
+                  AppColors.textSecondary),
             ],
             const SizedBox(height: 16),
-            const Divider(color: AppColors.surfaceVariant, height: 1),
+            const Divider(height: 1),
             const SizedBox(height: 12),
             Row(
               children: [
-                const Icon(Icons.emergency, color: AppColors.sos, size: 16),
+                const Icon(Icons.emergency_rounded,
+                    color: AppColors.sos, size: 16),
                 const SizedBox(width: 6),
                 Text(
                   'Emergency: ${profile.emergencyContact.isNotEmpty ? profile.emergencyContact : "112"}',
-                  style: const TextStyle(color: AppColors.sos, fontWeight: FontWeight.w600, fontSize: 14),
+                  style: const TextStyle(
+                      color: AppColors.sos,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14),
                 ),
               ],
             ),
@@ -208,11 +317,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
-      child: Text(label, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w600)),
+      child: Text(label,
+          style: TextStyle(
+              color: color, fontSize: 13, fontWeight: FontWeight.w600)),
     );
   }
 
@@ -220,9 +331,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700)),
+        Text(title,
+            style: TextStyle(
+                color: color, fontSize: 12, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        Text(value, style: const TextStyle(color: AppColors.textPrimary, fontSize: 14, height: 1.4)),
+        Text(value,
+            style: const TextStyle(
+                color: AppColors.textPrimary, fontSize: 14, height: 1.4)),
       ],
     );
   }
@@ -241,7 +356,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               controller: _nameController,
               label: 'Full Name',
               hint: 'e.g. Karumuri Adithya',
-              icon: Icons.person,
+              icon: Icons.person_outline_rounded,
               inputType: TextInputType.name,
             ),
             const SizedBox(height: 12),
@@ -252,7 +367,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     controller: _ageController,
                     label: 'Age',
                     hint: 'e.g. 20',
-                    icon: Icons.cake,
+                    icon: Icons.cake_outlined,
                     inputType: TextInputType.number,
                   ),
                 ),
@@ -262,7 +377,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     controller: _bloodGroupController,
                     label: 'Blood Group',
                     hint: 'e.g. O+',
-                    icon: Icons.bloodtype,
+                    icon: Icons.bloodtype_outlined,
                   ),
                 ),
               ],
@@ -274,7 +389,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               controller: _allergiesController,
               label: 'Known Allergies',
               hint: 'e.g. Penicillin, Peanuts',
-              icon: Icons.warning_amber,
+              icon: Icons.warning_amber_outlined,
               maxLines: 2,
             ),
             const SizedBox(height: 12),
@@ -282,7 +397,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               controller: _conditionsController,
               label: 'Medical Conditions',
               hint: 'e.g. Type 2 Diabetes, Hypertension',
-              icon: Icons.medical_information,
+              icon: Icons.medical_information_outlined,
               maxLines: 2,
             ),
             const SizedBox(height: 24),
@@ -292,7 +407,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               controller: _contactController,
               label: 'Emergency Phone Number',
               hint: 'e.g. +91 9876543210',
-              icon: Icons.phone,
+              icon: Icons.phone_outlined,
               inputType: TextInputType.phone,
             ),
             const SizedBox(height: 32),
@@ -331,7 +446,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
-        prefixIcon: Icon(icon, color: AppColors.textSecondary, size: 20),
+        prefixIcon:
+            Icon(icon, color: AppColors.textSecondary, size: 20),
       ),
     );
   }
@@ -339,15 +455,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget _buildSaveButton() {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: 52,
       child: ElevatedButton.icon(
         icon: _isSaving
             ? const SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                child: CircularProgressIndicator(
+                    color: Colors.white, strokeWidth: 2),
               )
-            : const Icon(Icons.save),
+            : const Icon(Icons.save_rounded),
         label: Text(_isSaving ? 'Saving...' : 'Save Profile'),
         onPressed: _isSaving ? null : _saveProfile,
       ),
@@ -359,6 +476,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     setState(() => _isSaving = true);
 
+    final existing = ref.read(profileProvider);
     final updatedProfile = UserProfile(
       fullName: _nameController.text.trim(),
       age: int.tryParse(_ageController.text.trim()) ?? 0,
@@ -372,6 +490,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       emergencyContact: _contactController.text.trim().isEmpty
           ? '112'
           : _contactController.text.trim(),
+      email: existing.email,
+      passwordHash: existing.passwordHash,
     );
 
     await ref.read(profileProvider.notifier).updateProfile(updatedProfile);
@@ -380,10 +500,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('✓ Profile saved successfully'),
+        SnackBar(
+          content: const Text('✓ Profile saved successfully'),
           backgroundColor: AppColors.low,
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       );
     }

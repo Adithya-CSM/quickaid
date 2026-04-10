@@ -17,6 +17,10 @@ class ProfileNotifier extends StateNotifier<UserProfile> {
     state = _repo.getProfile();
   }
 
+  void reload() {
+    state = _repo.getProfile();
+  }
+
   Future<void> updateProfile(UserProfile profile) async {
     await _repo.saveProfile(profile);
     state = profile;
